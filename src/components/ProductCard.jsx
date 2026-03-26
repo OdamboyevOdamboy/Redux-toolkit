@@ -2,10 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiShoppingCart, FiHeart, FiStar, FiEye } from "react-icons/fi";
 import "./ProductCard.css";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../slice/productSlice";
 
 const ProductCard = ({ product, onAddToCart, onAddToWishlist }) => {
   const [liked, setLiked] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+  const dispatch = useDispatch()
 
   const handleLike = (e) => {
     e.preventDefault();
@@ -121,7 +124,7 @@ const ProductCard = ({ product, onAddToCart, onAddToWishlist }) => {
             className={`add-to-cart-btn ${addedToCart ? "added" : ""} ${
               !product.inStock ? "disabled" : ""
             }`}
-            onClick={handleCartClick}
+            onClick={() => dispatch(addToCart(product))}
             disabled={!product.inStock}
             aria-label="Savatchaga qo'shish"
           >
