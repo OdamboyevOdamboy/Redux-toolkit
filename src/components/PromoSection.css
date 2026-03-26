@@ -1,0 +1,50 @@
+.promo-section {
+  background: linear-gradient(180deg, #0a0a1e 0%, #07071a 100%);
+  padding: 40px 0 60px;
+}
+.promo-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.promo-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(15,15,40,0.6);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+.promo-card:hover {
+  border-color: var(--p-color);
+  box-shadow: 0 0 30px rgba(var(--p-color), 0.1);
+  transform: translateY(-4px);
+}
+.promo-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px var(--p-color));
+}
+.promo-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0 0 4px;
+}
+.promo-desc {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+@media (max-width: 880px) {
+  .promo-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .promo-container { grid-template-columns: 1fr; }
+}
