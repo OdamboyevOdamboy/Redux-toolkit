@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiShoppingCart, FiHeart, FiStar, FiEye } from "react-icons/fi";
 import "./ProductCard.css";
+import { useDispatch } from "react-redux";
+import { addCart } from "../Feature/magazineSlice";
 
 const ProductCard = ({ product, onAddToCart, onAddToWishlist }) => {
   const [liked, setLiked] = useState(false);
@@ -12,8 +14,9 @@ const ProductCard = ({ product, onAddToCart, onAddToWishlist }) => {
     setLiked(!liked);
     if (!liked && onAddToWishlist) onAddToWishlist(product);
   };
-
+  const dispatch=useDispatch();
   const handleCartClick = (e) => {
+    dispatch(addCart(product));
     e.preventDefault();
     if (!product.inStock) return;
     setAddedToCart(true);

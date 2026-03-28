@@ -2,17 +2,15 @@ import { Link } from "react-router-dom";
 import { FiTrash2, FiMinus, FiPlus, FiArrowRight } from "react-icons/fi";
 import { products } from "../data/products";
 import "./Cart.css";
+import { useDispatch, useSelector } from "react-redux";
+import { removeCart } from "../Feature/magazineSlice";
 
 const Cart = () => {
   // Using some mock data for cart items
-  const cartItems = [
-    { ...products[0], quantity: 1 },
-    { ...products[3], quantity: 2 },
-  ];
-
-  const cartTotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-
-  if (cartItems.length === 0) {
+  const dispatch=useDispatch();
+  const products=useSelector((e)=>e.magazine.materials);
+  const cartTotal = products.reduce((acc, item) => acc + item.price, 0);
+  if (products.length === 0) {
     return (
       <div className="cart-page empty">
         <div className="cart-container empty-content">
@@ -30,12 +28,12 @@ const Cart = () => {
       <div className="cart-container">
         <div className="cart-header">
           <h1>Savatcha</h1>
-          <span className="cart-count">{cartItems.length} ta mahsulot</span>
+          <span className="cart-count">{products.length} ta mahsulot</span>
         </div>
 
         <div className="cart-layout">
           <div className="cart-items">
-            {cartItems.map((item, id) => (
+            {products.map((item, id) => (
               <div key={id} className="cart-item">
                 <Link to={`/product/${item.id}`} className="item-img-link">
                   <img src={item.image} alt={item.name} className="item-img" />
@@ -53,8 +51,8 @@ const Cart = () => {
                 </div>
 
                 <div className="item-price">
-                  <span className="i-total">{(item.price * item.quantity).toLocaleString("uz-UZ")} so'm</span>
-                  {item.quantity > 1 && (
+                  <span className="i-total">{(item.price).toLocaleString("uz-UZ")} so'm</span>
+                  {products.length > 1 && (
                     <span className="i-unit">{item.price.toLocaleString("uz-UZ")} so'm/dona</span>
                   )}
                 </div>
@@ -70,7 +68,7 @@ const Cart = () => {
             <h3>Buyurtma xulosasi</h3>
             
             <div className="summary-row">
-              <span>Mahsulotlar ({cartItems.length}):</span>
+              <span>Mahsulotlar ({products.length}):</span>
               <span>{cartTotal.toLocaleString("uz-UZ")} so'm</span>
             </div>
             <div className="summary-row">

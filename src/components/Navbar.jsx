@@ -10,8 +10,9 @@ import {
   FiPhone,
 } from "react-icons/fi";
 import "./Navbar.css";
-
+import { useSelector } from "react-redux";
 const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
+  const count=useSelector((e)=>e.magazine.count);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -88,15 +89,15 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
             >
               <FiSearch size={20} />
             </button>
-            <Link to="/wishlist" className="nav-icon-btn" aria-label="Sevimlilар">
+            <Link to="/wishlist" className="nav-icon-btn" aria-label="Sevimlilar">
               <FiHeart size={20} />
               {wishlistCount > 0 && (
-                <span className="badge">{wishlistCount}</span>
+                <span className="badge">0</span>
               )}
             </Link>
             <Link to="/cart" className="nav-icon-btn cart-btn" aria-label="Savatcha">
               <FiShoppingCart size={20} />
-              {cartCount > 0 && <span className="badge">{cartCount}</span>}
+              {cartCount > 0 && <span className="badge">{count}</span>}
             </Link>
             <Link to="/profile" className="nav-icon-btn" aria-label="Profil">
               <FiUser size={20} />
