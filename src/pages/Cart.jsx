@@ -1,16 +1,17 @@
 import { Link } from "react-router-dom";
 import { FiTrash2, FiMinus, FiPlus, FiArrowRight } from "react-icons/fi";
-import { products } from "../data/products";
 import "./Cart.css";
-import { useDispatch, useSelector } from "react-redux";
-import { removeCart } from "../Feature/magazineSlice";
 
 const Cart = () => {
   // Using some mock data for cart items
-  const dispatch=useDispatch();
-  const products=useSelector((e)=>e.magazine.materials);
-  const cartTotal = products.reduce((acc, item) => acc + item.price, 0);
-  if (products.length === 0) {
+  const cartItems = [
+    { ...products[0], quantity: 1 },
+    { ...products[3], quantity: 2 },
+  ];
+
+  const cartTotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+
+  if (cartItems.length === 0) {
     return (
       <div className="cart-page empty">
         <div className="cart-container empty-content">
@@ -80,7 +81,7 @@ const Cart = () => {
             
             <div className="summary-row total">
               <span>Jami:</span>
-              <span className="total-val">{cartTotal.toLocaleString("uz-UZ")} so'm</span>
+              <span className="total-val">{totalPrice} so'm</span>
             </div>
 
             <button className="btn-checkout">
